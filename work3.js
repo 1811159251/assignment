@@ -25,64 +25,68 @@ let payment = 0;
 let change = 0;
 
 // show the receipt
-function printReceipt() {//define the function of printReceipt
-  console.log("================================================================================");
-  console.log(`Small Car: ${x} x $${carPrice[0]} x ${days} days = $${x * carPrice[0] * days}`);
-  console.log(`Sedan: ${y} x $${carPrice[1]} x ${days} days = $${y * carPrice[1] * days}`);
-  console.log(`SUV: ${z} x $${carPrice[2]} x ${days} days = $${z * carPrice[2] * days}`);
-  console.log(`Luxury Car: ${m} x $${carPrice[3]} x ${days} days = $${m * carPrice[3] * days}`);
-  console.log(`Van: ${n} x $${carPrice[4]} x ${days} days = $${n * carPrice[4] * days}`);
-
+function printReceipt() {
+  console.log("============================");
+  console.log(`Small Car: ${x} × ${carPrice[0]} × ${days} days = $${x * carPrice[0] * days}`);
+  console.log(`Sedan: ${y} × ${carPrice[1]} × ${days} days = $${y * carPrice[1] * days}`);
+  console.log(`SUV: ${z} × ${carPrice[2]} × ${days} days = $${z * carPrice[2] * days}`);
+  console.log(`Luxury Car: ${m} × ${carPrice[3]} × ${days} days = $${m * carPrice[3] * days}`);
+  console.log(`Van: ${n} × ${carPrice[4]} × ${days} days = $${n * carPrice[4] * days}`);
   console.log("Additional Services:");
   console.log(`GPS Navigation: $${a}`);
   console.log(`Child Seat: $${b}`);
   console.log(`Insurance: $${c}`);
-
   console.log(`Vehicle rental total: $${vehicleSubtotal}`);
   console.log(`Additional services: $${serviceTotal}`);
   console.log(`Discount: $${discount}`);
   console.log(`Final amount: $${finalAmount}`);
-
   console.log(`Payment received: $${payment}`);
   console.log(`Change: $${change}`);
-  console.log("Thank you!)
-  rl.close()//close the platform of asking
+  console.log("Thank you!");
+  rl.close(); // close the platform of asking
 }
 
 console.log("Welcome to CityDrive Car Rental!");
 
 rl.question("How many Small Cars? ", function (ans) {
   x = Number(ans);
-
   rl.question("How many Sedans? ", function (ans) {
     y = Number(ans);
-
     rl.question("How many SUVs? ", function (ans) {
       z = Number(ans);
-
       rl.question("How many Luxury Cars? ", function (ans) {
         m = Number(ans);
-
         rl.question("How many Vans? ", function (ans) {
           n = Number(ans);
-
           rl.question("How many days do you want to rent? ", function (ans) {
             days = Number(ans);
 
-            rl.question("Do you want GPS Navigation? (1=Yes,0=No): ", function (ans) {
-              if (Number(ans) === 1) {
-                a = 10;
+            // GPS: only accept 1 or 0, otherwise ask again
+            rl.question("Do you want GPS Navigation? (1=Yes,0=No): ", function askGps(ans) {
+              let num = Number(ans);
+              if (num !== 1 && num !== 0) {
+                console.log("Invalid input! Please enter only 1 or 0.");
+                return askGps();
               }
+              a = num === 1 ? 10 : 0;
 
-              rl.question("Do you want Child Seat? (1=Yes,0=No): ", function (ans) {
-                if (Number(ans) === 1) {
-                  b = 8;
+              // Child Seat: only accept 1 or 0, otherwise ask again
+              rl.question("Do you want Child Seat? (1=Yes,0=No): ", function askChild(ans) {
+                let num2 = Number(ans);
+                if (num2 !== 1 && num2 !== 0) {
+                  console.log("Invalid input! Please enter only 1 or 0.");
+                  return askChild();
                 }
+                b = num2 === 1 ? 8 : 0;
 
-                rl.question("Do you want Insurance? (1=Yes,0=No): ", function (ans) {
-                  if (Number(ans) === 1) {
-                    c = 15;
+                // Insurance: only accept 1 or 0, otherwise ask again
+                rl.question("Do you want Insurance? (1=Yes,0=No): ", function askIns(ans) {
+                  let num3 = Number(ans);
+                  if (num3 !== 1 && num3 !== 0) {
+                    console.log("Invalid input! Please enter only 1 or 0.");
+                    return askIns();
                   }
+                  c = num3 === 1 ? 15 : 0;
 
                   // calculate vehicle subtotal
                   vehicleSubtotal =
@@ -96,24 +100,19 @@ rl.question("How many Small Cars? ", function (ans) {
                   if (vehicleSubtotal >= 300) {
                     discount = 30;
                   }
-
                   serviceTotal = a + b + c;
                   finalAmount = vehicleSubtotal + serviceTotal - discount;
 
                   // keep asking for payment
-                  function askPayment() {
-                    rl.question("Enter payment amount: $", function (ans) {
-                      payment = Number(ans);
-                      if (payment < finalAmount) {
-                        console.log("Insufficient payment, please enter again.");
-                        askPayment();
-                      } else {
-                        change = payment - finalAmount;
-                        printReceipt();
-                      }
-                    });
-                  }
-                  askPayment();
+                  rl.question("Enter payment amount: $", function askPay(ans) {
+                    payment = Number(ans);
+                    if (payment < finalAmount) {
+                      console.log("Insufficient payment, please enter again.");
+                      return askPay();
+                    }
+                    change = payment - finalAmount;
+                    printReceipt();
+                  });
                 });
               });
             });
