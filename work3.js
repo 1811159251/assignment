@@ -48,18 +48,43 @@ function printReceipt() {
 
 console.log("Welcome to CityDrive Car Rental!");
 
-rl.question("How many Small Cars? ", function (ans) {
+// quantity and days: only accept numbers, otherwise ask again
+rl.question("How many Small Cars? ", function askCar1(ans) {
   x = Number(ans);
-  rl.question("How many Sedans? ", function (ans) {
+  if (isNaN(x)) {
+    console.log("Invalid input! Please enter a number.");
+    return askCar1();
+  }
+  rl.question("How many Sedans? ", function askCar2(ans) {
     y = Number(ans);
-    rl.question("How many SUVs? ", function (ans) {
+    if (isNaN(y)) {
+      console.log("Invalid input! Please enter a number.");
+      return askCar2();
+    }
+    rl.question("How many SUVs? ", function askCar3(ans) {
       z = Number(ans);
-      rl.question("How many Luxury Cars? ", function (ans) {
+      if (isNaN(z)) {
+        console.log("Invalid input! Please enter a number.");
+        return askCar3();
+      }
+      rl.question("How many Luxury Cars? ", function askCar4(ans) {
         m = Number(ans);
-        rl.question("How many Vans? ", function (ans) {
+        if (isNaN(m)) {
+          console.log("Invalid input! Please enter a number.");
+          return askCar4();
+        }
+        rl.question("How many Vans? ", function askCar5(ans) {
           n = Number(ans);
-          rl.question("How many days do you want to rent? ", function (ans) {
+          if (isNaN(n)) {
+            console.log("Invalid input! Please enter a number.");
+            return askCar5();
+          }
+          rl.question("How many days do you want to rent? ", function askDays(ans) {
             days = Number(ans);
+            if (isNaN(days)) {
+              console.log("Invalid input! Please enter a number.");
+              return askDays();
+            }
 
             // GPS: only accept 1 or 0, otherwise ask again
             rl.question("Do you want GPS Navigation? (1=Yes,0=No): ", function askGps(ans) {
